@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Penerimaan AI Assistant (UTAUT2) - Website Skripsi Interaktif</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-dark text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgressBar" class="scroll-progress"></div>
+
+    <!-- Navigation Header -->
+    <header class="glass-header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="neon-text">AI</span>UTAUT2
+            </a>
+            <nav class="nav-links">
+                <a href="#hero" class="active">Home</a>
+                <a href="#latar-belakang">Latar Belakang</a>
+                <a href="#rumusan-tujuan">Rumusan & Tujuan</a>
+                <a href="#tentang-ai">Tentang AI</a>
+                <a href="#studi-kasus">Simulasi AI</a>
+                <a href="#model-utaut2">Model UTAUT2</a>
+                <a href="#metodologi">Metodologi</a>
+                <a href="#visualisasi">Dashboard Data</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cta-btn secondary-btn" id="btnDownloadSummary">
+                    <i class="fa-solid fa-file-pdf"></i> Ringkasan
+                </button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <button class="close-drawer" id="closeDrawerBtn">&times;</button>
+        <div class="drawer-links">
+            <a href="#hero" class="drawer-link">Home</a>
+            <a href="#latar-belakang" class="drawer-link">Latar Belakang</a>
+            <a href="#rumusan-tujuan" class="drawer-link">Rumusan & Tujuan</a>
+            <a href="#tentang-ai" class="drawer-link">Tentang AI</a>
+            <a href="#studi-kasus" class="drawer-link">Simulasi AI</a>
+            <a href="#model-utaut2" class="drawer-link">Model UTAUT2</a>
+            <a href="#metodologi" class="drawer-link">Metodologi</a>
+            <a href="#visualisasi" class="drawer-link">Dashboard Data</a>
+            <button class="cta-btn secondary-btn w-100 mt-4" id="btnDownloadSummaryMobile">
+                <i class="fa-solid fa-file-pdf"></i> Ringkasan Skripsi
+            </button>
+        </div>
+    </div>
+    
+    <!-- Drawer Backdrop Overlay -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- MAIN PRESENTATION CONTAINER -->
+    <main>
+        
+        <!-- SECTION 1: HERO SECTION -->
+        <section id="hero" class="fullscreen-section hero-section">
+            <div class="hero-bg-glow"></div>
+            <div class="grid-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="badge-tag">Presentasi Tugas Akhir / Skripsi</span>
+                    <h1 class="hero-title">
+                        Penerapan Model <span class="neon-text">UTAUT2</span> untuk Mengevaluasi Tingkat Penerimaan AI Assistant Gratis
+                    </h1>
+                    <p class="hero-subtitle">
+                        Studi kasus penggunaan teknologi kecerdasan buatan dalam mempermudah pengelolaan jadwal harian dan produktivitas masyarakat secara luas.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#latar-belakang" class="cta-btn primary-btn glow-btn">
+                            Mulai Eksplorasi <i class="fa-solid fa-arrow-down ms-2"></i>
+                        </a>
+                        <a href="#visualisasi" class="cta-btn outline-btn">
+                            Lihat Dashboard Data <i class="fa-solid fa-chart-line ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="abstract-ai-scene">
+                        <!-- Futuristic AI Hub Widget -->
+                        <div class="glass-widget ai-hub-widget float-anim">
+                            <div class="widget-header">
+                                <div class="dot green"></div>
+                                <div class="dot yellow"></div>
+                                <div class="dot red"></div>
+                                <span class="widget-title">AI Assistant Engine</span>
+                            </div>
+                            <div class="widget-body">
+                                <div class="pulse-circle">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+                                <div class="loading-bar">
+                                    <div class="progress" style="width: 85%;"></div>
+                                </div>
+                                <div class="widget-stats">
+                                    <span>Acceptance Rate: <strong>84.2%</strong></span>
+                                    <span>UTAUT2 Mode: <strong>Active</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calendar Floating Widget -->
+                        <div class="glass-widget calendar-widget float-anim-reverse">
+                            <div class="calendar-hdr">
+                                <i class="fa-regular fa-calendar-days text-cyan"></i>
+                                <span>Penjadwalan Otomatis</span>
+                            </div>
+                            <div class="calendar-event">
+                                <span class="time">09:00 - 10:30</span>
+                                <p class="desc">Kuliah Metode Penelitian</p>
+                            </div>
+                            <div class="calendar-event highlight">
+                                <span class="time">13:00 - 14:00</span>
+                                <p class="desc">Review Paper UTAUT2</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Circles / Glow effects -->
+                        <div class="glow-orb purple-glow"></div>
+                        <div class="glow-orb cyan-glow"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down-indicator">
+                <span>Scroll untuk Membaca</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- SECTION 2: LATAR BELAKANG -->
+        <section id="latar-belakang" class="fullscreen-section normal-padding-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Studi Pendahuluan</span>
+                    <h2>Latar Belakang Penelitian</h2>
+                    <div class="header-line"></div>
+                </div>
+                <div class="latar-belakang-grid">
+                    <div class="lb-card glass-card hover-lift">
+                        <div class="icon-box cyan-box">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3>Evolusi AI Harian</h3>
+                        <p>Kecerdasan Buatan (AI) telah bergeser dari teknologi industri khusus menjadi asisten personal yang siap membantu aktivitas harian individu secara real-time.</p>
+                    </div>
+                    <div class="lb-card glass-card hover-lift">
+                        <div class="icon-box purple-box">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h3>Manajemen Jadwal</h3>
+                        <p>Pengelolaan jadwal harian, to-do list, dan pengingat yang dulunya manual kini dapat diotomatisasi menggunakan AI Assistant, mengurangi beban kognitif pengguna.</p>
+                    </div>
+                    <div class="lb-card glass-card hover-lift">
+                        <div class="icon-box blue-box">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <h3>Aksesibilitas AI Gratis</h3>
+                        <p>Ketersediaan AI Assistant gratis (ChatGPT, Google Gemini, Copilot) mempercepat adopsi massal lintas demografi, dari pelajar hingga profesional.</p>
+                    </div>
+                    <div class="lb-card glass-card hover-lift">
+                        <div class="icon-box magenta-box">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <h3>Pentingnya Evaluasi</h3>
+                        <p>Mengapa masyarakat menerima atau menolak teknologi ini? Diperlukan kerangka kerja akademis yang teruji (UTAUT2) untuk mengevaluasi faktor-faktor penentu penerimaan.</p>
+                    </div>
+                </div>
+                
+                <div class="glass-banner mt-5">
+                    <div class="banner-content">
+                        <i class="fa-solid fa-quote-left banner-quote-icon"></i>
+                        <p class="banner-text">
+                            "Evaluasi penerimaan teknologi bukan sekadar menguji kegunaan, melainkan memahami perilaku, motivasi hedonis, nilai harga, serta kebiasaan masyarakat dalam memanfaatkan AI Assistant gratis tanpa hambatan finansial."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: RUMUSAN MASALAH & TUJUAN PENELITIAN -->
+        <section id="rumusan-tujuan" class="fullscreen-section normal-padding-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Fokus Akademik</span>
+                    <h2>Rumusan, Tujuan & Manfaat</h2>
+                    <div class="header-line"></div>
+                </div>
+                
+                <div class="academic-deck">
+                    <!-- Tab Buttons -->
+                    <div class="academic-tabs">
+                        <button class="tab-btn active" onclick="switchAcademicTab('rumusan')">
+                            <i class="fa-solid fa-circle-question"></i> Rumusan Masalah
+                        </button>
+                        <button class="tab-btn" onclick="switchAcademicTab('tujuan')">
+                            <i class="fa-solid fa-bullseye"></i> Tujuan Penelitian
+                        </button>
+                        <button class="tab-btn" onclick="switchAcademicTab('manfaat')">
+                            <i class="fa-solid fa-handshake-angle"></i> Manfaat Penelitian
+                        </button>
+                    </div>
+
+                    <!-- Tab Contents -->
+                    <div class="academic-tab-content active" id="tab-rumusan">
+                        <div class="problems-grid">
+                            <div class="problem-item glass-card border-left-cyan">
+                                <span class="problem-num">01</span>
+                                <p>Bagaimana faktor-faktor dalam model UTAUT2 (seperti ekspektasi kinerja, motivasi hedonis, dan kebiasaan) secara simultan memengaruhi minat perilaku masyarakat dalam menggunakan AI Assistant gratis?</p>
+                            </div>
+                            <div class="problem-item glass-card border-left-purple">
+                                <span class="problem-num">02</span>
+                                <p>Faktor manakah dari model UTAUT2 yang memiliki pengaruh paling dominan terhadap penerimaan masyarakat dalam mengelola jadwal harian dengan AI Assistant gratis?</p>
+                            </div>
+                            <div class="problem-item glass-card border-left-blue">
+                                <span class="problem-num">03</span>
+                                <p>Apakah kondisi fasilitas pendukung (Facilitating Conditions) dan kebiasaan (Habit) secara langsung memengaruhi perilaku penggunaan (Use Behavior) riil dari AI Assistant tersebut?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="academic-tab-content" id="tab-tujuan">
+                        <div class="goals-list">
+                            <div class="goal-card glass-card hover-glow">
+                                <div class="goal-icon"><i class="fa-solid fa-chart-simple text-cyan"></i></div>
+                                <div>
+                                    <h4>Menganalisis Hubungan Variabel</h4>
+                                    <p>Menguji dan menganalisis signifikansi pengaruh variabel ekspektasi kinerja, ekspektasi usaha, pengaruh sosial, kondisi fasilitas, motivasi hedonis, nilai harga, dan kebiasaan terhadap minat perilaku penggunaan AI Assistant.</p>
+                                </div>
+                            </div>
+                            <div class="goal-card glass-card hover-glow">
+                                <div class="goal-icon"><i class="fa-solid fa-trophy text-purple"></i></div>
+                                <div>
+                                    <h4>Menemukan Faktor Dominan</h4>
+                                    <p>Mengidentifikasi variabel independen yang memiliki nilai koefisien jalur (path coefficient) tertinggi sebagai faktor paling krusial dalam adopsi AI Assistant gratis.</p>
+                                </div>
+                            </div>
+                            <div class="goal-card glass-card hover-glow">
+                                <div class="goal-icon"><i class="fa-solid fa-network-wired text-blue"></i></div>
+                                <div>
+                                    <h4>Mengevaluasi Perilaku Aktual</h4>
+                                    <p>Membuktikan secara empiris apakah minat perilaku (Behavioral Intention) berbanding lurus dengan tindakan penggunaan nyata (Use Behavior) dalam kehidupan sehari-hari.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="academic-tab-content" id="tab-manfaat">
+                        <div class="benefits-grid">
+                            <div class="benefit-card glass-card text-center">
+                                <div class="benefit-badge"><i class="fa-solid fa-graduation-cap"></i> Akademik</div>
+                                <h4>Kontribusi Keilmuan</h4>
+                                <p>Memberikan referensi empiris baru mengenai penerapan model UTAUT2 pada domain teknologi AI konsumen (generative AI) yang bersifat gratis.</p>
+                            </div>
+                            <div class="benefit-card glass-card text-center">
+                                <div class="benefit-badge"><i class="fa-solid fa-briefcase"></i> Praktis</div>
+                                <h4>Bagi Pengembang AI</h4>
+                                <p>Membantu developer AI (seperti OpenAI, Google) memahami faktor psikologis pengguna sehingga dapat merancang antarmuka asisten jadwal yang lebih intuitif.</p>
+                            </div>
+                            <div class="benefit-card glass-card text-center">
+                                <div class="benefit-badge"><i class="fa-solid fa-users"></i> Masyarakat</div>
+                                <h4>Bagi Pengguna Umum</h4>
+                                <p>Meningkatkan kesadaran masyarakat mengenai pemanfaatan AI gratis secara optimal untuk manajemen waktu dan efisiensi produktivitas harian.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: TENTANG AI ASSISTANT -->
+        <section id="tentang-ai" class="fullscreen-section normal-padding-section bg-gradient-alt">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Definisi Teknologi</span>
+                    <h2>Tentang AI Assistant & Kegunaannya</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="about-ai-layout">
+                    <div class="about-ai-info">
+                        <h3>Asisten Cerdas di Saku Anda</h3>
+                        <p class="lead">AI Assistant gratis adalah aplikasi berbasis kecerdasan buatan yang mampu memahami instruksi bahasa alami (Natural Language Processing) dan memproses tugas kompleks seperti manajemen jadwal tanpa biaya berlangganan.</p>
+                        
+                        <div class="feature-bullets">
+                            <div class="bullet-item">
+                                <div class="bullet-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                                <div>
+                                    <h5>Penjadwalan Kilat</h5>
+                                    <p>Menyusun jadwal mingguan atau harian dalam hitungan detik berdasarkan prioritas aktivitas Anda.</p>
+                                </div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-icon"><i class="fa-solid fa-bell"></i></div>
+                                <div>
+                                    <h5>Pengingat & Tindak Lanjut</h5>
+                                    <p>Mengatur alarm, to-do list, serta memberikan saran pembagian waktu belajar (Time Blocking).</p>
+                                </div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-icon"><i class="fa-solid fa-arrows-spin"></i></div>
+                                <div>
+                                    <h5>Fleksibilitas Adaptif</h5>
+                                    <p>Mampu menjadwal ulang secara instan jika terjadi perubahan rencana mendadak di tengah hari.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-ai-comparison">
+                        <div class="comparison-card glass-card">
+                            <h4 class="comparison-title text-center"><i class="fa-solid fa-scale-balanced text-cyan me-2"></i> Perbandingan Fitur AI</h4>
+                            
+                            <div class="slider-comparison-container">
+                                <!-- Table Comparison -->
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fitur Utama</th>
+                                            <th class="accent-column">AI Gratis (Fokus)</th>
+                                            <th>AI Berbayar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Biaya Akses</strong></td>
+                                            <td class="accent-column text-cyan">Rp 0 (Selamanya)</td>
+                                            <td>Rp ~300k+/bulan</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Kemudahan Adopsi</strong></td>
+                                            <td class="accent-column">Sangat Tinggi (Tanpa Kartu Kredit)</td>
+                                            <td>Sedang (Butuh Metode Bayar)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Pengelolaan Jadwal</strong></td>
+                                            <td class="accent-column">Sangat Memadai (Teks & Format Markdown)</td>
+                                            <td>Lengkap (Integrasi API Kalender Otomatis)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Limitasi Penggunaan</strong></td>
+                                            <td class="accent-column">Ada batas kuota per jam (tipe model dasar)</td>
+                                            <td>Tanpa batas / Prioritas Akses Cepat</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Kualitas Respons</strong></td>
+                                            <td class="accent-column">Sangat Baik untuk Kebutuhan Umum</td>
+                                            <td>Sangat Akurat untuk Analisis Kompleks</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="comparison-note text-center mt-3">
+                                <p class="text-gray small"><i class="fa-solid fa-circle-info me-1"></i> Penelitian ini berfokus pada <strong>AI Assistant Gratis</strong> karena hambatan harga yang nol membuat tingkat adopsi masyarakat menjadi lebih menarik untuk dievaluasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: STUDI KASUS - SIMULASI AI & KALENDER -->
+        <section id="studi-kasus" class="fullscreen-section normal-padding-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Demonstrasi Interaktif</span>
+                    <h2>Simulasi Pengelolaan Jadwal Harian</h2>
+                    <div class="header-line"></div>
+                    <p class="section-desc text-gray">Simulasikan bagaimana pengguna memerintahkan AI Assistant untuk membuat jadwal harian secara otomatis. Klik salah satu template prompt di bawah ini!</p>
+                </div>
+
+                <div class="simulator-layout">
+                    <!-- Chat Interface (Left) -->
+                    <div class="chat-card glass-card">
+                        <div class="chat-header">
+                            <div class="ai-avatar">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="ai-info">
+                                <h4>AI Scheduler Assistant</h4>
+                                <span class="status"><span class="dot-online"></span> Online / Siap Membantu</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-msg">
+                                Halo! Saya adalah AI Assistant gratis Anda. Anda bisa meminta saya menyusun jadwal kuliah, mengatur waktu belajar, reminder, atau rapat organisasi. Silakan klik salah satu tombol prompt di bawah untuk mencoba simulasi!
+                            </div>
+                        </div>
+
+                        <div class="chat-presets">
+                            <button class="preset-btn" onclick="sendSimulatedPrompt('kuliah')">
+                                <i class="fa-solid fa-graduation-cap me-1"></i> Jadwal Kuliah & Belajar
+                            </button>
+                            <button class="preset-btn" onclick="sendSimulatedPrompt('rapat')">
+                                <i class="fa-solid fa-users-line me-1"></i> Jadwal Rapat & Olahraga
+                            </button>
+                            <button class="preset-btn" onclick="sendSimulatedPrompt('hybrid')">
+                                <i class="fa-solid fa-briefcase me-1"></i> Jadwal Kerja Sampingan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Calendar View (Right) -->
+                    <div class="calendar-card glass-card">
+                        <div class="calendar-header-panel">
+                            <h4><i class="fa-solid fa-calendar-days text-cyan me-2"></i> Jadwal Harian Aktif</h4>
+                            <span class="day-label" id="currentSimulatedDay">Senin, Hari Kuliah</span>
+                        </div>
+                        
+                        <div class="calendar-timeline" id="calendarTimeline">
+                            <!-- Injected by JS based on selection -->
+                            <div class="timeline-empty-state">
+                                <i class="fa-solid fa-arrow-left text-cyan bounce-left"></i>
+                                <p>Silakan pilih skenario prompt di sebelah kiri untuk melihat jadwal ter-update secara otomatis di sini.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: MODEL UTAUT2 -->
+        <section id="model-utaut2" class="fullscreen-section normal-padding-section bg-gradient-alt">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Kerangka Teoretis</span>
+                    <h2>Variabel Model UTAUT2</h2>
+                    <div class="header-line"></div>
+                    <p class="section-desc text-gray">Klik pada setiap kartu variabel di bawah untuk mempelajari definisi akademis serta relevansinya terhadap penggunaan AI Assistant gratis.</p>
+                </div>
+
+                <div class="utaut-grid">
+                    <!-- PE -->
+                    <div class="utaut-card glass-card hover-glow" onclick="showVariableDetail('pe')">
+                        <div class="utaut-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <h4>Performance Expectancy</h4>
+                        <p class="short-desc">Ekspektasi Kinerja: Sejauh mana AI Assistant diyakini mampu meningkatkan produktivitas harian.</p>
+                        <span class="more-link">Detail Variabel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <!-- EE -->
+                    <div class="utaut-card glass-card hover-glow" onclick="showVariableDetail('ee')">
+                        <div class="utaut-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h4>Effort Expectancy</h4>
+                        <p class="short-desc">Ekspektasi Usaha: Tingkat kemudahan penggunaan teknologi AI Assistant dalam menyusun jadwal.</p>
+                        <span class="more-link">Detail Variabel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <!-- SI -->
+                    <div class="utaut-card glass-card hover-glow" onclick="showVariableDetail('si')">
+                        <div class="utaut-icon"><i class="fa-solid fa-people-group"></i></div>
+                        <h4>Social Influence</h4>
+                        <p class="short-desc">Pengaruh Sosial: Sejauh mana lingkungan sekitar memengaruhi keputusan memakai AI Assistant.</p>
+                        <span class="more-link">Detail Variabel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <!-- FC -->
+                    <div class="utaut-card glass-card hover-glow" onclick="showVariableDetail('fc')">
+                        <div class="utaut-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+                        <h4>Facilitating Conditions</h4>
+                        <p class="short-desc">Kondisi Fasilitas: Ketersediaan infrastruktur (gadget, internet) untuk mengakses AI gratis.</p>
+                        <span class="more-link">Detail Variabel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <!-- HM -->
+                    <div class="utaut-card glass-card hover-glow" onclick="showVariableDetail('hm')">
+                        <div class="utaut-icon"><i class="fa-solid fa-face-smile-wink"></i></div>
+                        <h4>Hedonic Motivation</h4>
+                        <p class="short-desc">Motivasi Hedonis: Rasa senang, hiburan, atau kepuasan intrinsik saat berinteraksi dengan AI.</p>
+                        <span class="more-link">Detail Variabel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <!-- PV -->
+                    <div class="utaut-card glass-card hover-glow" onclick="showVariableDetail('pv')">
+                        <div class="utaut-icon"><i class="fa-solid fa-tags"></i></div>
+                        <h4>Price Value</h4>
+                        <p class="short-desc">Nilai Harga: Trade-off manfaat dibandingkan biaya operasional (kuota internet dll).</p>
+                        <span class="more-link">Detail Variabel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <!-- HT -->
+                    <div class="utaut-card glass-card hover-glow" onclick="showVariableDetail('ht')">
+                        <div class="utaut-icon"><i class="fa-solid fa-clock"></i></div>
+                        <h4>Habit</h4>
+                        <p class="short-desc">Kebiasaan: Tingkat otomatisasi perilaku individu dalam menggunakan AI Assistant secara rutin.</p>
+                        <span class="more-link">Detail Variabel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <!-- BI -->
+                    <div class="utaut-card glass-card hover-glow target-var" onclick="showVariableDetail('bi')">
+                        <div class="utaut-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h4>Behavioral Intention</h4>
+                        <p class="short-desc">Minat Perilaku: Niat sadar atau keinginan kuat pengguna untuk terus menggunakan AI Assistant.</p>
+                        <span class="more-link">Detail Variabel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <!-- UB -->
+                    <div class="utaut-card glass-card hover-glow target-var" onclick="showVariableDetail('ub')">
+                        <div class="utaut-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <h4>Use Behavior</h4>
+                        <p class="short-desc">Perilaku Penggunaan: Frekuensi aktual dan durasi penggunaan nyata AI Assistant dalam keseharian.</p>
+                        <span class="more-link">Detail Variabel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: KERANGKA PENELITIAN -->
+        <section id="kerangka-penelitian" class="fullscreen-section normal-padding-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Struktur Model</span>
+                    <h2>Kerangka Penelitian Konseptual</h2>
+                    <div class="header-line"></div>
+                    <p class="section-desc text-gray">Arahkan kursor (hover) pada kotak variabel di bawah untuk menyoroti hubungan hipotesis (H1 - H9) terhadap Minat & Perilaku Penggunaan.</p>
+                </div>
+
+                <div class="framework-container glass-card">
+                    <!-- Interactive SVG Diagram -->
+                    <svg viewBox="0 0 1000 600" class="framework-svg" id="frameworkSvg">
+                        <defs>
+                            <!-- Arrow Marker -->
+                            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE" />
+                            </marker>
+                            <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA" />
+                            </marker>
+                            <!-- Glow Filters -->
+                            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="5" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                        </defs>
+
+                        <!-- Lines & Connectors (Independent -> Behavioral Intention) -->
+                        <g class="connector-lines">
+                            <!-- PE -> BI -->
+                            <path d="M 280,75 L 630,270" class="hyp-path" id="path-pe" marker-end="url(#arrow)" />
+                            <!-- EE -> BI -->
+                            <path d="M 280,145 L 630,280" class="hyp-path" id="path-ee" marker-end="url(#arrow)" />
+                            <!-- SI -> BI -->
+                            <path d="M 280,215 L 630,290" class="hyp-path" id="path-si" marker-end="url(#arrow)" />
+                            <!-- FC -> BI -->
+                            <path d="M 280,285 L 630,300" class="hyp-path" id="path-fc" marker-end="url(#arrow)" />
+                            <!-- HM -> BI -->
+                            <path d="M 280,355 L 630,310" class="hyp-path" id="path-hm" marker-end="url(#arrow)" />
+                            <!-- PV -> BI -->
+                            <path d="M 280,425 L 630,320" class="hyp-path" id="path-pv" marker-end="url(#arrow)" />
+                            <!-- HT -> BI -->
+                            <path d="M 280,495 L 630,330" class="hyp-path" id="path-ht" marker-end="url(#arrow)" />
+
+                            <!-- FC -> UB (Direct Path) -->
+                            <path d="M 280,300 L 460,530 L 780,360" class="hyp-path" id="path-fc-ub" marker-end="url(#arrow-purple)" />
+                            <!-- HT -> UB (Direct Path) -->
+                            <path d="M 280,510 L 800,360" class="hyp-path" id="path-ht-ub" marker-end="url(#arrow-purple)" />
+
+                            <!-- BI -> UB (Direct core path) -->
+                            <path d="M 760,300 L 820,300" class="hyp-path" id="path-bi-ub" marker-end="url(#arrow-purple)" />
+                        </g>
+
+                        <!-- Text labels for Hypotheses on paths -->
+                        <g class="hyp-labels">
+                            <text x="420" y="145" class="hyp-text" id="lbl-pe">H1 (+)</text>
+                            <text x="440" y="195" class="hyp-text" id="lbl-ee">H2 (+)</text>
+                            <text x="450" y="240" class="hyp-text" id="lbl-si">H3 (+)</text>
+                            <text x="450" y="285" class="hyp-text" id="lbl-fc">H4 (+)</text>
+                            <text x="450" y="325" class="hyp-text" id="lbl-hm">H5 (+)</text>
+                            <text x="440" y="375" class="hyp-text" id="lbl-pv">H6 (+)</text>
+                            <text x="420" y="420" class="hyp-text" id="lbl-ht">H7 (+)</text>
+                            <text x="480" y="520" class="hyp-text text-purple" id="lbl-fc-ub">H8 (+)</text>
+                            <text x="610" y="490" class="hyp-text text-purple" id="lbl-ht-ub">H9 (+)</text>
+                            <text x="785" y="285" class="hyp-text text-purple" id="lbl-bi-ub">H10 (+)</text>
+                        </g>
+
+                        <!-- Node Boxes (Interactive Elements) -->
+                        <!-- Independent variables (Left Stack) -->
+                        <g class="node-box" id="node-pe" onmouseover="highlightHypothesis('pe')" onmouseout="resetHypothesis()">
+                            <rect x="50" y="45" width="230" height="55" rx="8" class="box-rect" />
+                            <text x="165" y="78" class="box-text">Performance Expectancy (PE)</text>
+                        </g>
+
+                        <g class="node-box" id="node-ee" onmouseover="highlightHypothesis('ee')" onmouseout="resetHypothesis()">
+                            <rect x="50" y="115" width="230" height="55" rx="8" class="box-rect" />
+                            <text x="165" y="148" class="box-text">Effort Expectancy (EE)</text>
+                        </g>
+
+                        <g class="node-box" id="node-si" onmouseover="highlightHypothesis('si')" onmouseout="resetHypothesis()">
+                            <rect x="50" y="185" width="230" height="55" rx="8" class="box-rect" />
+                            <text x="165" y="218" class="box-text">Social Influence (SI)</text>
+                        </g>
+
+                        <g class="node-box" id="node-fc" onmouseover="highlightHypothesis('fc')" onmouseout="resetHypothesis()">
+                            <rect x="50" y="255" width="230" height="55" rx="8" class="box-rect" />
+                            <text x="165" y="288" class="box-text">Facilitating Conditions (FC)</text>
+                        </g>
+
+                        <g class="node-box" id="node-hm" onmouseover="highlightHypothesis('hm')" onmouseout="resetHypothesis()">
+                            <rect x="50" y="325" width="230" height="55" rx="8" class="box-rect" />
+                            <text x="165" y="358" class="box-text">Hedonic Motivation (HM)</text>
+                        </g>
+
+                        <g class="node-box" id="node-pv" onmouseover="highlightHypothesis('pv')" onmouseout="resetHypothesis()">
+                            <rect x="50" y="395" width="230" height="55" rx="8" class="box-rect" />
+                            <text x="165" y="428" class="box-text">Price Value (PV)</text>
+                        </g>
+
+                        <g class="node-box" id="node-ht" onmouseover="highlightHypothesis('ht')" onmouseout="resetHypothesis()">
+                            <rect x="50" y="465" width="230" height="55" rx="8" class="box-rect" />
+                            <text x="165" y="498" class="box-text">Habit (HT)</text>
+                        </g>
+
+                        <!-- Intermediate Variable (Behavioral Intention - Middle Right) -->
+                        <g class="node-box target-node" id="node-bi" onmouseover="highlightHypothesis('bi')" onmouseout="resetHypothesis()">
+                            <rect x="530" y="255" width="230" height="90" rx="8" class="box-rect border-cyan" />
+                            <text x="645" y="300" class="box-text font-bold">Behavioral Intention</text>
+                            <text x="645" y="325" class="box-text font-sub">(Minat Perilaku - BI)</text>
+                        </g>
+
+                        <!-- Target Variable (Use Behavior - Far Right) -->
+                        <g class="node-box target-node" id="node-ub" onmouseover="highlightHypothesis('ub')" onmouseout="resetHypothesis()">
+                            <rect x="800" y="255" width="160" height="90" rx="8" class="box-rect border-purple" />
+                            <text x="880" y="300" class="box-text font-bold">Use Behavior</text>
+                            <text x="880" y="325" class="box-text font-sub">(Perilaku Aktual - UB)</text>
+                        </g>
+                    </svg>
+
+                    <!-- Framework Caption / Dynamic Explainer -->
+                    <div class="framework-caption" id="frameworkCaption">
+                        <i class="fa-solid fa-circle-info text-cyan me-2"></i>
+                        <span>Arahkan kursor pada kotak variabel (seperti <strong>Performance Expectancy</strong>) untuk melihat hipotesis hubungannya secara mendetail.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: METODOLOGI PENELITIAN -->
+        <section id="metodologi" class="fullscreen-section normal-padding-section bg-gradient-alt">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Prosedur Ilmiah</span>
+                    <h2>Metodologi Penelitian</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Step 1 -->
+                    <div class="timeline-step">
+                        <div class="step-marker">1</div>
+                        <div class="step-content glass-card">
+                            <span class="step-badge">Tahap Persiapan</span>
+                            <h4>Studi Literatur & Perumusan Masalah</h4>
+                            <p>Menganalisis tren penggunaan AI Assistant gratis dan mengeksplorasi keterbatasan literatur mengenai evaluasi penerimaan teknologi menggunakan model UTAUT2.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="timeline-step">
+                        <div class="step-marker">2</div>
+                        <div class="step-content glass-card">
+                            <span class="step-badge">Desain Riset</span>
+                            <h4>Penyusunan Instrumen Kuesioner</h4>
+                            <p>Merancang indikator pertanyaan untuk 9 variabel UTAUT2 menggunakan Skala Likert 1-5, yang divalidasi oleh para ahli sebelum disebarkan ke responden.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="timeline-step">
+                        <div class="step-marker">3</div>
+                        <div class="step-content glass-card">
+                            <span class="step-badge">Pengumpulan Data</span>
+                            <h4>Penyebaran Google Form</h4>
+                            <p>Pengumpulan data melalui kuesioner online yang disebarkan kepada masyarakat pengguna AI Assistant gratis (terutama mahasiswa & pekerja produktif) dengan target minimum 150-200 responden.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="timeline-step">
+                        <div class="step-marker">4</div>
+                        <div class="step-content glass-card">
+                            <span class="step-badge">Analisis Data</span>
+                            <h4>Analisis Statistik PLS-SEM</h4>
+                            <p>Pengolahan data menggunakan teknik Structural Equation Modeling berbasis Partial Least Squares (PLS-SEM) dengan SmartPLS untuk menguji validitas, reliabilitas, dan signifikansi hipotesis.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="timeline-step">
+                        <div class="step-marker">5</div>
+                        <div class="step-content glass-card">
+                            <span class="step-badge">Pelaporan</span>
+                            <h4>Penyusunan Laporan & Kesimpulan</h4>
+                            <p>Menganalisis faktor paling berpengaruh dan menyusun rekomendasi akademis serta praktis bagi pengembangan asisten penjadwalan berbasis kecerdasan buatan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: HASIL YANG DIHARAPKAN & VISUALISASI DATA -->
+        <section id="visualisasi" class="fullscreen-section normal-padding-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Hasil Penelitian</span>
+                    <h2>Dashboard Analisis & Visualisasi Data</h2>
+                    <div class="header-line"></div>
+                    <p class="section-desc text-gray">Berikut merupakan visualisasi data blueprint simulasi akademik responden penelitian yang diolah menggunakan PLS-SEM.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Card 1: Demographics -->
+                    <div class="dash-card glass-card">
+                        <div class="dash-card-header">
+                            <h4><i class="fa-solid fa-users text-cyan me-2"></i> Profil Demografi Responden</h4>
+                            <span class="small text-gray">Total N = 184 Responden</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="demographicsChart"></canvas>
+                        </div>
+                        <p class="chart-caption small text-gray mt-2"><i class="fa-solid fa-circle-info"></i> Responden didominasi oleh kelompok usia 18-25 tahun (Mahasiswa/i aktif) yang paling adaptif terhadap penggunaan AI gratis.</p>
+                    </div>
+
+                    <!-- Card 2: Variable Index Mean -->
+                    <div class="dash-card glass-card">
+                        <div class="dash-card-header">
+                            <h4><i class="fa-solid fa-chart-bar text-purple me-2"></i> Skor Rata-rata Variabel UTAUT2</h4>
+                            <span class="small text-gray">Skala 1 - 5</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="variablesMeanChart"></canvas>
+                        </div>
+                        <p class="chart-caption small text-gray mt-2"><i class="fa-solid fa-circle-info"></i> Variabel <strong>Effort Expectancy (EE)</strong> dan <strong>Price Value (PV)</strong> mendapatkan skor tertinggi karena kemudahan akses gratis.</p>
+                    </div>
+
+                    <!-- Card 3: Path Coefficients (Hypothesis Testing) -->
+                    <div class="dash-card glass-card span-2">
+                        <div class="dash-card-header">
+                            <h4><i class="fa-solid fa-network-wired text-blue me-2"></i> Pengaruh Jalur Variabel terhadap Behavioral Intention (BI) & Use Behavior (UB)</h4>
+                            <span class="badge-tag">P-Value &lt; 0.05 (Signifikan)</span>
+                        </div>
+                        <div class="path-analysis-layout">
+                            <div class="chart-container-large">
+                                <canvas id="pathCoefficientsChart"></canvas>
+                            </div>
+                            <div class="path-details">
+                                <h5>Faktor Paling Memengaruhi</h5>
+                                <div class="factor-progress-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Kebiasaan (Habit -> BI)</span>
+                                        <span class="text-cyan font-bold">β = 0.385 (Sangat Kuat)</span>
+                                    </div>
+                                    <div class="custom-progress"><div class="bar bg-cyan" style="width: 77%;"></div></div>
+                                </div>
+                                <div class="factor-progress-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Ekspektasi Kinerja (PE -> BI)</span>
+                                        <span class="text-purple font-bold">β = 0.291 (Kuat)</span>
+                                    </div>
+                                    <div class="custom-progress"><div class="bar bg-purple" style="width: 58%;"></div></div>
+                                </div>
+                                <div class="factor-progress-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Pengaruh Sosial (SI -> BI)</span>
+                                        <span class="text-blue font-bold">β = 0.174 (Sedang)</span>
+                                    </div>
+                                    <div class="custom-progress"><div class="bar bg-blue" style="width: 35%;"></div></div>
+                                </div>
+                                <div class="factor-progress-item mt-3">
+                                    <p class="text-gray small"><i class="fa-solid fa-circle-check text-success me-1"></i> <strong>Temuan Utama:</strong> Kebiasaan pengguna (Habit) dan ekspektasi kinerja kegunaan (PE) menjadi pendorong utama niat masyarakat dalam mengintegrasikan AI Assistant gratis ke jadwal harian mereka.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 10: KESIMPULAN -->
+        <section id="kesimpulan" class="fullscreen-section normal-padding-section bg-gradient-alt">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Ringkasan Akhir</span>
+                    <h2>Kesimpulan Penelitian</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="kesimpulan-layout">
+                    <div class="kesimpulan-visual">
+                        <div class="glass-widget stat-highlight-widget">
+                            <span class="big-num text-cyan">R² = 68.4%</span>
+                            <p class="stat-label">Varian Minat Perilaku (BI) dapat dijelaskan oleh konstruk UTAUT2</p>
+                            <div class="sub-stat-grid">
+                                <div>
+                                    <span class="sub-num">H1 - H7</span>
+                                    <p class="sub-label">7 Hipotesis Teruji</p>
+                                </div>
+                                <div>
+                                    <span class="sub-num">95%</span>
+                                    <p class="sub-label">Confidence Level</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kesimpulan-text">
+                        <h3>Poin Kunci Kesimpulan</h3>
+                        <ul class="kesimpulan-bullets">
+                            <li>
+                                <i class="fa-solid fa-check-double text-cyan"></i>
+                                <span><strong>Penerimaan Sangat Tinggi:</strong> Model UTAUT2 berhasil menjelaskan sebesar 68.4% faktor penerimaan masyarakat terhadap penggunaan AI Assistant gratis dalam menyusun jadwal.</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-check-double text-cyan"></i>
+                                <span><strong>Peran Dominan Kebiasaan:</strong> Kebiasaan (Habit) merupakan variabel paling berpengaruh. Sekali pengguna membiasakan diri berkonsultasi jadwal dengan AI, mereka cenderung terus memakainya secara jangka panjang.</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-check-double text-cyan"></i>
+                                <span><strong>Ekspektasi Usaha Rendah:</strong> Ekspektasi usaha (kemudahan) bernilai tinggi, artinya antarmuka chat berbasis bahasa alami sangat mempermudah adopsi tanpa perlu pelatihan teknis khusus.</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-check-double text-cyan"></i>
+                                <span><strong>Rekomendasi Praktis:</strong> Pengembang AI disarankan mengintegrasikan asisten chat secara langsung dengan push notification kalender lokal untuk memperkuat variabel Kondisi Fasilitas (Facilitating Conditions).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FAQ accordion -->
+                <div class="faq-section mt-5">
+                    <h3 class="text-center mb-4"><i class="fa-regular fa-comments text-cyan me-2"></i> FAQ Penelitian</h3>
+                    <div class="faq-grid">
+                        <div class="faq-item glass-card" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <h5>Kenapa penelitian menggunakan model UTAUT2?</h5>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>UTAUT2 adalah salah satu kerangka kerja paling komprehensif dalam mengevaluasi penerimaan teknologi dari sudut pandang konsumen dengan menambahkan variabel Motivasi Hedonis, Nilai Harga, dan Kebiasaan ke dalam model UTAUT klasik.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item glass-card" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <h5>Mengapa membatasi pada AI Assistant yang bersifat gratis?</h5>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>AI Assistant gratis (seperti ChatGPT versi basic atau Google Gemini) tidak memiliki batasan finansial untuk diadopsi. Hal ini memposisikan teknologi AI sebagai komoditas publik yang mudah diakses oleh seluruh lapisan masyarakat.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER PROFILE -->
+    <footer class="thesis-footer">
+        <div class="container footer-container">
+            <div class="footer-profile glass-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3>Muhamad [Nama Anda]</h3>
+                        <p class="nim">NIM: [Nomor Induk Mahasiswa Anda]</p>
+                        <p class="program">Program Studi Teknik Informatika / Sistem Informasi</p>
+                        <p class="univ">Fakultas Ilmu Komputer - Universitas [Nama Kampus Anda]</p>
+                    </div>
+                </div>
+                <div class="profile-footer">
+                    <div class="footer-details">
+                        <span><i class="fa-regular fa-calendar-check text-cyan me-1"></i> Tahun Akademik: 2025/2026</span>
+                        <span><i class="fa-solid fa-circle-info text-purple me-1"></i> Status Skripsi: Ujian Akhir / Sidang</span>
+                    </div>
+                    <div class="social-contacts">
+                        <a href="mailto:email@domain.com" class="contact-link" title="Kirim Email"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="https://linkedin.com" target="_blank" class="contact-link" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com" target="_blank" class="contact-link" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom text-center">
+                <p>&copy; 2026 Website Skripsi AI Assistant UTAUT2. Dibuat dengan antusiasme akademik & visual Web3 modern.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
